@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сравнение школ: Феникс · Наши Пенаты · Фоксфорд</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --gold: #c9a84c;
+    --red: #c0392b;
+    --teal: #1a7a6e;
+    --blue: #2c5f8a;
+    --feniks: #c0392b;
+    --penaty: #1a7a6e;
+    --foxford: #2c5f8a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Geologica', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 200px; height: 200px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 50%;
+  }
+
+  .header-label {
+    font-family: 'Geologica', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    font-size: 13px;
+    color: rgba(245,240,232,0.55);
+    letter-spacing: 0.5px;
+  }
+
+  .school-badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    padding: 6px 16px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .badge-feniks { background: var(--feniks); color: white; }
+  .badge-penaty { background: var(--penaty); color: white; }
+  .badge-foxford { background: var(--foxford); color: white; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── SECTION CARDS ── */
+  section {
+    padding: 36px 0 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 0 0 12px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title .icon {
+    font-size: 16px;
+    opacity: 0.6;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 0;
+    border: 1px solid #d6cfbf;
+    border-top: none;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 640px;
+  }
+
+  thead tr {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Geologica', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  thead th:first-child { width: 160px; }
+
+  thead th.col-feniks { color: #f9b4ae; }
+  thead th.col-penaty { color: #8dddd4; }
+  thead th.col-foxford { color: #a0c4e8; }
+
+  tbody tr {
+    border-bottom: 1px solid #ddd7c8;
+    transition: background 0.15s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(201,168,76,0.05); }
+
+  tbody tr.alt { background: rgba(0,0,0,0.025); }
+  tbody tr.alt:hover { background: rgba(201,168,76,0.07); }
+
+  td {
+    padding: 13px 18px;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #555;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-right: 2px solid var(--cream);
+  }
+
+  td.col-feniks { border-left: 3px solid var(--feniks); }
+  td.col-penaty { border-left: 3px solid var(--penaty); }
+  td.col-foxford { border-left: 3px solid var(--foxford); }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 2px 2px 2px 0;
+  }
+  .pill-yes { background: #d4edda; color: #155724; }
+  .pill-no  { background: #f8d7da; color: #721c24; }
+  .pill-partial { background: #fff3cd; color: #856404; }
+  .pill-info { background: #d1ecf1; color: #0c5460; }
+
+  .price-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .price-note {
+    font-size: 11px;
+    color: #888;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ── VERDICT ── */
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+    border: 1px solid #d6cfbf;
+    border-top: none;
+  }
+
+  .verdict-card {
+    padding: 24px 22px;
+    border-right: 1px solid #d6cfbf;
+  }
+  .verdict-card:last-child { border-right: none; }
+
+  .verdict-school {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid;
+  }
+  .verdict-card:nth-child(1) .verdict-school { color: var(--feniks); border-color: var(--feniks); }
+  .verdict-card:nth-child(2) .verdict-school { color: var(--penaty); border-color: var(--penaty); }
+  .verdict-card:nth-child(3) .verdict-school { color: var(--foxford); border-color: var(--foxford); }
+
+  .verdict-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .verdict-text {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .pros-cons { margin-top: 12px; }
+  .pros-cons p {
+    font-size: 11.5px;
+    line-height: 1.5;
+    margin-bottom: 4px;
+    padding-left: 14px;
+    position: relative;
+    color: #333;
+  }
+  .pros-cons p::before {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+  .pros-cons p.pro::before { content: '+'; color: #1a7a6e; }
+  .pros-cons p.con::before { content: '−'; color: #c0392b; }
+
+  footer {
+    margin-top: 48px;
+    padding: 20px 0 32px;
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 0.5px;
+    border-top: 1px solid #d6cfbf;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 32px 20px 24px; }
+    .container { padding: 0 12px; }
+    td, th { padding: 10px 12px; }
+    .verdict-grid { grid-template-columns: 1fr; }
+    .verdict-card { border-right: none; border-bottom: 1px solid #d6cfbf; }
+    .verdict-card:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-label">Сравнительный анализ · 2025–2026</div>
+    <h1>Феникс · Наши Пенаты · Фоксфорд</h1>
+    <p>Частные и онлайн-школы Москвы — очное, заочное, семейное обучение</p>
+    <div class="school-badges">
+      <span class="badge badge-feniks">Феникс</span>
+      <span class="badge badge-penaty">Наши пенаты / IBLS</span>
+      <span class="badge badge-foxford">Фоксфорд</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ОБЩЕЕ -->
+  <section>
+    <div class="section-title"><span class="icon">📋</span> Общие сведения</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th class="col-feniks">🔴 Феникс</th>
+            <th class="col-penaty">🟢 Наши Пенаты / МШСО / IBLS</th>
+            <th class="col-foxford">🔵 Фоксфорд</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Год основания</td>
+            <td class="col-feniks">2010 (юр. регистрация НОЧУ «СОШ Феникс»)</td>
+            <td class="col-penaty">1991 (одна из старейших частных школ Москвы)</td>
+            <td class="col-foxford">2009 (стартовал как «100ЕГЭ»)</td>
+          </tr>
+          <tr class="alt">
+            <td>Юр. форма</td>
+            <td class="col-feniks">НОЧУ «СОШ Феникс»</td>
+            <td class="col-penaty">ЧОУ ОО МШСО (бренд IBLS)</td>
+            <td class="col-foxford">ЧОУ «Фоксфорд» + ООО «Фоксфорд»</td>
+          </tr>
+          <tr>
+            <td>Формат</td>
+            <td class="col-feniks">Очная частная школа + заочное/семейное отделение</td>
+            <td class="col-penaty">Преимущественно онлайн (заочное, семейное, очное с ДОТ, малые группы)</td>
+            <td class="col-foxford">Онлайн-школа (домашнее обучение)</td>
+          </tr>
+          <tr class="alt">
+            <td>Классы</td>
+            <td class="col-feniks">1–11 (очно); 1–11 (заочно); 1–8, 10 (семейное)</td>
+            <td class="col-penaty">1–11</td>
+            <td class="col-foxford">1–11</td>
+          </tr>
+          <tr>
+            <td>Местоположение</td>
+            <td class="col-feniks">Москва: Профсоюзная ул., 27, к.3; Варшавское ш.; Крекшино (Новая Москва)</td>
+            <td class="col-penaty">Москва, Хохловский пер. 4с1 (м. Китай-город)</td>
+            <td class="col-foxford">Онлайн; офис: Варшавское ш., 1, стр. 6</td>
+          </tr>
+          <tr class="alt">
+            <td>Собственник</td>
+            <td class="col-feniks">Частный (основатель — Есина Т.И.)</td>
+            <td class="col-penaty">Частный</td>
+            <td class="col-foxford">С октября 2024 — Сбербанк (приобретён вместе с Нетологией, ~4–6 млрд ₽)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ЛИЦЕНЗИИ -->
+  <section>
+    <div class="section-title"><span class="icon">📜</span> Лицензии и аккредитация</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th class="col-feniks">Феникс</th>
+            <th class="col-penaty">Наши Пенаты / МШСО</th>
+            <th class="col-foxford">Фоксфорд</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Лицензия</td>
+            <td class="col-feniks"><span class="pill pill-yes">Есть</span><br>Бессрочная, выписка на сайте feniks.school</td>
+            <td class="col-penaty"><span class="pill pill-yes">Есть</span><br>Получена в 1993 году, бессрочная<br>Серия 77, №004818 (старая форма)</td>
+            <td class="col-foxford"><span class="pill pill-yes">Есть</span><br>ООО — №041018 от 02.10.2020<br>ЧОУ — №Л035-01298-77/00179627 от 11.02.2022</td>
+          </tr>
+          <tr class="alt">
+            <td>Гос. аккредитация</td>
+            <td class="col-feniks"><span class="pill pill-yes">Есть</span><br>Выписка на официальном сайте</td>
+            <td class="col-penaty"><span class="pill pill-yes">Есть</span><br>Аттестат гос. образца выдаётся без отметки о форме обучения</td>
+            <td class="col-foxford"><span class="pill pill-partial">Частично</span><br>Аккредитована только НОО (1–4 кл.).<br>5–11 кл. — лицензия есть, аккредитации нет</td>
+          </tr>
+          <tr>
+            <td>Право выдавать аттестат</td>
+            <td class="col-feniks"><span class="pill pill-yes">Есть</span></td>
+            <td class="col-penaty"><span class="pill pill-yes">Есть</span></td>
+            <td class="col-foxford"><span class="pill pill-partial">Через школы-партнёры</span><br>(прикрепление для ГИА)</td>
+          </tr>
+          <tr class="alt">
+            <td>Реестр РПО</td>
+            <td class="col-feniks"><span class="pill pill-no">Нет данных</span></td>
+            <td class="col-penaty"><span class="pill pill-no">Нет данных</span></td>
+            <td class="col-foxford"><span class="pill pill-yes">Есть</span><br>Запись №15676 от 25.11.2022</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- РАСЦЕНКИ -->
+  <section>
+    <div class="section-title"><span class="icon">💰</span> Расценки (2025–2026)</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Форма</th>
+            <th class="col-feniks">Феникс</th>
+            <th class="col-penaty">Наши Пенаты / МШСО</th>
+            <th class="col-foxford">Фоксфорд</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Очное</td>
+            <td class="col-feniks">
+              <span class="price-big">594 000 ₽/год</span>
+              <span class="price-note">Школа на Профсоюзной, 1–11 кл.<br>Включает все кружки и секции</span>
+              <br>Варшавское ш. — дешевле (1–4 кл.)<br>
+              <span class="price-note">Пробная неделя: 12 500 ₽ (Профсоюзная) / 7 000 ₽ (Варшавка)</span>
+            </td>
+            <td class="col-penaty">
+              <span class="price-big">~4 500 ₽/год</span>
+              <span class="price-note">Очное с ДОТ (дистанц. образоват. технологии) — субсидируется Москвой.<br>Только для москвичей.</span>
+            </td>
+            <td class="col-foxford">
+              <span class="pill pill-no">Нет очного</span>
+              <span class="price-note">Офлайн-классов нет</span>
+            </td>
+          </tr>
+          <tr class="alt">
+            <td>Заочное</td>
+            <td class="col-feniks">
+              <span class="pill pill-info">Бесплатно для москвичей</span>
+              <span class="price-note">Прикрепление к школе бесплатно при наличии постоянной московской регистрации.<br>Для немосквичей — по запросу.</span>
+            </td>
+            <td class="col-penaty">
+              <span class="price-big">20 000 ₽/класс</span>
+              <span class="price-note">Базовый тариф: платформа на 15 мес. + аттестация<br>С учебниками: 24 000 ₽/класс</span>
+            </td>
+            <td class="col-foxford">
+              <span class="pill pill-no">Временно недоступно</span>
+              <span class="price-note">Заочное для 5–11 кл. не ведётся.<br>1–4 кл. — заочное есть (для москвичей)</span>
+            </td>
+          </tr>
+          <tr>
+            <td>Семейное (экстернат)</td>
+            <td class="col-feniks">
+              <span class="price-big">7 000–19 000 ₽/год</span>
+              <span class="price-note">Тариф «Оптимальный» 1–8 кл.: 7 000 ₽<br>Тариф «Оптимальный» 10 кл.: 19 000 ₽<br>Тариф «Комфорт» 1–8 кл.: 19 000 ₽<br>Только граждане РФ, аттестация дистанционно раз в год</span>
+            </td>
+            <td class="col-penaty">
+              <span class="price-big">16 000 ₽/класс</span>
+              <span class="price-note">Доступ к платформе 3–15 мес.<br>Аттестация дистанционно</span>
+            </td>
+            <td class="col-foxford">
+              <span class="price-big">от 1 990 ₽/мес</span>
+              <span class="price-note">Базовый (уроки в записи): ~1 990–2 584 ₽/мес<br>Стандарт: 4 600–5 000 ₽/мес<br>Премиум (вебинары): 9 050–10 500 ₽/мес<br>Мини-классы (до 15 чел.): 48 400–55 500 ₽/мес</span>
+            </td>
+          </tr>
+          <tr class="alt">
+            <td>Маткапитал / рассрочка</td>
+            <td class="col-feniks"><span class="pill pill-no">Нет данных</span></td>
+            <td class="col-penaty"><span class="pill pill-no">Нет данных</span></td>
+            <td class="col-foxford"><span class="pill pill-yes">Да</span><br>Маткапитал, рассрочка, налоговый вычет</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- СИЛЬНЫЕ СТОРОНЫ -->
+  <section>
+    <div class="section-title"><span class="icon">⭐</span> Сильные стороны и особенности</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Аспект</th>
+            <th class="col-feniks">Феникс</th>
+            <th class="col-penaty">Наши Пенаты / МШСО</th>
+            <th class="col-foxford">Фоксфорд</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Педагоги</td>
+            <td class="col-feniks">Штатные учителя, малые классы (до 15 чел.), индивидуальный подход</td>
+            <td class="col-penaty">Проверенный состав, более 7 000 собственных видеоуроков, контроль ДЗ</td>
+            <td class="col-foxford">Преподаватели МГУ, МФТИ, ВШЭ — топовые эксперты по своим предметам</td>
+          </tr>
+          <tr class="alt">
+            <td>Платформа</td>
+            <td class="col-feniks">СДО «Феникс» (fenikslms.ru) — тесты, аттестации</td>
+            <td class="col-penaty">IBLS — развитая платформа: видеоуроки, ДЗ, контрольные, родительский кабинет, ~7 000+ уроков</td>
+            <td class="col-foxford">foxford.ru — мощная платформа, 15 000+ уроков в записи, живые вебинары, автопроверка</td>
+          </tr>
+          <tr>
+            <td>Внеурочка и кружки</td>
+            <td class="col-feniks">Бассейн, единоборства, театр, музыка, экскурсии, школьный автобус</td>
+            <td class="col-penaty">Онлайн-встречи, экскурсии, поездки, летний лагерь, мастер-классы, кружки (часть бесплатно)</td>
+            <td class="col-foxford">Клубы по интересам, мастер-классы; богатый выбор доп. курсов (шахматы, программирование, иностранные языки)</td>
+          </tr>
+          <tr class="alt">
+            <td>Для кого лучше всего</td>
+            <td class="col-feniks">Семьи, которые хотят полноценную очную частную школу в Москве с душой и традициями</td>
+            <td class="col-penaty">Дети на заочном/семейном с упором на самостоятельность; хоумскулеры за рубежом</td>
+            <td class="col-foxford">Гибкое расписание, спортсмены, путешественники, подготовка к ОГЭ/ЕГЭ/олимпиадам</td>
+          </tr>
+          <tr>
+            <td>ЕГЭ / ОГЭ</td>
+            <td class="col-feniks">Очные интенсивы, пробные ОГЭ, консультации</td>
+            <td class="col-penaty">Подготовка через платформу, очный выпускной в 9 и 11 кл.</td>
+            <td class="col-foxford">Специальные курсы ОГЭ и ЕГЭ, мини-группы, репетиторы на платформе</td>
+          </tr>
+          <tr class="alt">
+            <td>Медицина / психология</td>
+            <td class="col-feniks">Педиатр, логопед-дефектолог, психолог на месте</td>
+            <td class="col-penaty">Нет данных</td>
+            <td class="col-foxford">4 бесплатных обследования/год в Teenology, скидки 20–50% на услуги</td>
+          </tr>
+          <tr>
+            <td>Пребывание за рубежом</td>
+            <td class="col-feniks"><span class="pill pill-partial">Ограничено</span><br>Только граждане РФ с московской регистрацией</td>
+            <td class="col-penaty"><span class="pill pill-yes">Отлично</span><br>Работает из любой точки мира</td>
+            <td class="col-foxford"><span class="pill pill-yes">Отлично</span><br>Работает из любой точки мира, оплата маткапиталом</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section>
+    <div class="section-title"><span class="icon">💬</span> Тональность отзывов</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Аспект</th>
+            <th class="col-feniks">Феникс</th>
+            <th class="col-penaty">Наши Пенаты / МШСО</th>
+            <th class="col-foxford">Фоксфорд</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Общий тон</td>
+            <td class="col-feniks">Преимущественно позитивный, «семейная атмосфера», «тепло и забота»</td>
+            <td class="col-penaty">Хорошие отзывы от хоумскулеров, часть родителей считает платформу «слишком лёгкой»</td>
+            <td class="col-foxford">Высокий рейтинг (4,7/5), хвалят структуру материала и преподавателей</td>
+          </tr>
+          <tr class="alt">
+            <td>Плюсы</td>
+            <td class="col-feniks">Малые классы, внеурочная жизнь, активный директор, экскурсии раз в квартал</td>
+            <td class="col-penaty">Удобная платформа, внимательные кураторы, гибкий темп, жизнь из любой точки</td>
+            <td class="col-foxford">Сильные преподаватели, гибкое расписание, записи уроков, выбор учителя</td>
+          </tr>
+          <tr>
+            <td>Минусы</td>
+            <td class="col-feniks">Высокая очная цена; одна жалоба: «завуч сказала, что троечники им не нужны»</td>
+            <td class="col-penaty">Требует высокой самоорганизации; платформа обновлялась медленно</td>
+            <td class="col-foxford">Нет живого контакта; нужна сильная самодисциплина; аккредитация 5–11 кл. отсутствует</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ИТОГОВЫЙ ВЕРДИКТ -->
+  <section style="padding-bottom: 0;">
+    <div class="section-title"><span class="icon">🏆</span> Итоговый вердикт</div>
+    <div class="verdict-grid">
+      <div class="verdict-card">
+        <div class="verdict-school">🔴 Феникс</div>
+        <div class="verdict-subtitle">«Настоящая школа» с традициями с 2010 года</div>
+        <div class="verdict-text">Лучший выбор, если хотите полноценную очную частную школу в Москве с богатой внеурочкой, малыми классами и тёплой атмосферой. Заочное/семейное — бонус для москвичей по минимальной цене.</div>
+        <div class="pros-cons">
+          <p class="pro">Очное — лучшее по соотношению среды и цены среди трёх</p>
+          <p class="pro">Семейное/заочное — самые низкие цены (от 7 000 ₽/год)</p>
+          <p class="pro">Бассейн, театр, спорт включены в очную цену</p>
+          <p class="con">Очное дорого (594 000 ₽/год)</p>
+          <p class="con">Семейное — только граждане РФ с моск. регистрацией</p>
+        </div>
+      </div>
+      <div class="verdict-card">
+        <div class="verdict-school">🟢 Наши Пенаты / МШСО / IBLS</div>
+        <div class="verdict-subtitle">Старейшая онлайн-школа с 1991 года</div>
+        <div class="verdict-text">Историческое имя и 30+ лет опыта. Платформа IBLS — зрелая и продуманная. Отличный вариант для семейного и заочного обучения, особенно из-за рубежа.</div>
+        <div class="pros-cons">
+          <p class="pro">Самая богатая история и опыт дистанционного обучения</p>
+          <p class="pro">Работает из любой точки мира</p>
+          <p class="pro">Полная аккредитация, гос. аттестат</p>
+          <p class="con">Заочное дороже Феникса (20 000–24 000 ₽/класс)</p>
+          <p class="con">Требует высокой самоорганизации</p>
+        </div>
+      </div>
+      <div class="verdict-card">
+        <div class="verdict-school">🔵 Фоксфорд</div>
+        <div class="verdict-subtitle">Самая гибкая онлайн-школа с 2009 года</div>
+        <div class="verdict-text">Мощная платформа, топовые преподаватели, огромный выбор тарифов. Идеален для ЕГЭ/ОГЭ, спортсменов и путешественников. Осторожно: аккредитация только по 4 класс.</div>
+        <div class="pros-cons">
+          <p class="pro">Лучший выбор преподавателей (МГУ, МФТИ, ВШЭ)</p>
+          <p class="pro">Самый широкий выбор тарифов (от 1 990 ₽/мес)</p>
+          <p class="pro">Маткапитал, рассрочка, налоговый вычет</p>
+          <p class="con">Нет гос. аккредитации 5–11 кл.</p>
+          <p class="con">С 2024 года — актив Сбербанка</p>
+          <p class="con">Заочное для 5–11 кл. временно недоступно</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    Данные собраны из официальных сайтов школ, Яндекс.Карт, Wikipedia и открытых источников · Май 2026<br>
+    Уточняйте актуальные цены напрямую в школах — тарифы меняются ежегодно
+  </div>
+</footer>
+
+</body>
+</html>
